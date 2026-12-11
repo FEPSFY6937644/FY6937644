@@ -140,7 +140,10 @@
         padding: 8px;
       }
     }
-  </style>
+   </style>
+
+  <!-- H3: Load the Google Charts library -->
+  <script src="https://www.gstatic.com/charts/loader.js"></script>
 </head>
 
 <body>
@@ -450,7 +453,9 @@
   </em>
 </p>
       
-<!-- References -->
+</section> 
+    
+    <!-- References -->
 
 <section id="references">
   <h3>References</h3>
@@ -509,6 +514,423 @@
   <footer>
     <p><a href="#top">Back to top</a></p>
   </footer>
+<!-- =========================================
+     H3: JAVASCRIPT EXERCISES
+========================================== -->
 
+<section id="h3-practice">
+  <h2>H3 JavaScript Practice</h2>
+  <p>Practice exercises from the H3 lab worksheet.</p>
+
+  <h3>1. Change a button's colour</h3>
+  <button id="colorButton" type="button">
+    Change colour
+  </button>
+
+  <h3>2. Display text in an alert</h3>
+  <label for="userInput">Enter some text:</label>
+  <input id="userInput" type="text">
+
+  <button id="showTextButton" type="button">
+    Show text
+  </button>
+
+  <h3>3. Generate a random number</h3>
+  <button id="randomNumberButton" type="button">
+    Generate a number from 1 to 10
+  </button>
+
+  <p id="randomNumberOutput" aria-live="polite">
+    Your number will appear here.
+  </p>
+</section>
+
+<!-- =========================================
+     H3: PRACTICE CHARTS
+========================================== -->
+
+<section id="h3-charts">
+  <h2>H3 Chart Practice</h2>
+  <p>
+    These are lab example datasets, separate from the
+    evidence discussed in the conference paper.
+  </p>
+
+  <div id="dailyActivitiesChart"
+       style="width:100%; height:400px;"></div>
+
+  <div id="ageSalaryChart"
+       style="width:100%; height:400px;"></div>
+
+  <div id="populationBarChart"
+       style="width:100%; height:400px;"></div>
+
+  <div id="populationLineChart"
+       style="width:100%; height:400px;"></div>
+
+  <div id="monthlySalesChart"
+       style="width:100%; height:500px;"></div>
+</section>
+
+<!-- =========================================
+     H3: WORD COUNT AND LAST MODIFIED TIME
+========================================== -->
+
+<section id="submission-details">
+  <h2>Submission Details</h2>
+
+  <p id="totalWordCount" aria-live="polite">
+    Calculating word count...
+  </p>
+
+  <p id="last-updated" aria-live="polite">
+    Loading last modified time...
+  </p>
+
+  <button id="verifyTimeButton" type="button">
+    Verify Last Modified Time
+  </button>
+</section>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------------------------------------
+  // EXERCISE 1: CHANGE BUTTON COLOUR
+  // ---------------------------------------
+
+  const colorButton = document.getElementById("colorButton");
+
+  colorButton.addEventListener("click", function () {
+    const colour = "#" +
+      Math.floor(Math.random() * 16777216)
+        .toString(16)
+        .padStart(6, "0");
+
+    colorButton.style.backgroundColor = colour;
+  });
+
+  // ---------------------------------------
+  // EXERCISE 2: SHOW INPUT IN AN ALERT
+  // ---------------------------------------
+
+  document.getElementById("showTextButton")
+    .addEventListener("click", function () {
+      const text = document.getElementById("userInput").value;
+      alert(text);
+    });
+
+  // ---------------------------------------
+  // EXERCISE 3: RANDOM NUMBER FROM 1 TO 10
+  // ---------------------------------------
+
+  document.getElementById("randomNumberButton")
+    .addEventListener("click", function () {
+      const number = Math.floor(Math.random() * 10) + 1;
+
+      document.getElementById("randomNumberOutput").textContent =
+        "Your random number is: " + number;
+    });
+
+  // ---------------------------------------
+  // WORD COUNT
+  // Uses the containers already in your page.
+  // ---------------------------------------
+
+  function displayTotalWordCount() {
+    const sectionIds = [
+      "Introduction_InText",
+      "Analysis_InText"
+    ];
+
+    let total = 0;
+    const missingIds = [];
+
+    sectionIds.forEach(function (id) {
+      const section = document.getElementById(id);
+
+      if (!section) {
+        missingIds.push(id);
+        return;
+      }
+
+      const text = section.innerText.trim();
+
+      if (text !== "") {
+        total += text.split(/\s+/).length;
+      }
+    });
+
+    const output = document.getElementById("totalWordCount");
+
+    if (missingIds.length > 0) {
+      output.textContent =
+        "Word count error: cannot find " + missingIds.join(", ");
+      return;
+    }
+
+    output.textContent = "Total word count: " + total;
+  }
+
+  displayTotalWordCount();
+
+  // ---------------------------------------
+  // GITHUB TIMESTAMP
+  // Reads the latest commit on main.
+  // ---------------------------------------
+
+  async function getLastUpdatedTime() {
+    const username = "FEPSFY6937644";
+    const repo = "FY6937644";
+
+    const output = document.getElementById("last-updated");
+
+    const url =
+      "https://api.github.com/repos/" +
+      username + "/" + repo +
+      "/commits?sha=main&per_page=1";
+
+    try {
+      const response = await fetch(url, {
+        headers: {
+          "Accept": "application/vnd.github+json"
+        },
+        cache: "no-store"
+      });
+
+      if (!response.ok) {
+        throw new Error("GitHub returned status " + response.status);
+      }
+
+      const commits = await response.json();
+
+      if (!Array.isArray(commits) || commits.length === 0) {
+        throw new Error("No commits found.");
+      }
+
+      const lastModified =
+        new Date(commits[0].commit.committer.date);
+
+      if (Number.isNaN(lastModified.getTime())) {
+        throw new Error("Invalid timestamp.");
+      }
+
+      output.textContent =
+        "Last Modified Time: " +
+        lastModified.toLocaleString("en-GB", {
+          timeZone: "Europe/London",
+          timeZoneName: "short"
+        });
+
+      return true;
+    } catch (error) {
+      console.error("Timestamp error:", error);
+
+      output.textContent =
+        "Unable to retrieve the timestamp. Check your " +
+        "internet connection or try again later.";
+
+      return false;
+    }
+  }
+
+  const verifyButton = document.getElementById("verifyTimeButton");
+
+  verifyButton.addEventListener("click", async function () {
+    verifyButton.disabled = true;
+
+    document.getElementById("last-updated").textContent =
+      "Verifying...";
+
+    try {
+      const success = await getLastUpdatedTime();
+
+      if (success) {
+        alert("Last modified time verified using the GitHub API.");
+      }
+    } finally {
+      verifyButton.disabled = false;
+    }
+  });
+
+  getLastUpdatedTime();
+
+  // ---------------------------------------
+  // CHART HELPER
+  // Converts rows to a Google data table,
+  // then draws the selected chart.
+  // ---------------------------------------
+
+  function drawChart(type, elementId, rows, options) {
+    const data = google.visualization.arrayToDataTable(rows);
+    const container = document.getElementById(elementId);
+    const chart = new google.visualization[type](container);
+
+    chart.draw(data, options);
+  }
+
+  function drawAllCharts() {
+    // 1. PIE CHART
+    drawChart(
+      "PieChart",
+      "dailyActivitiesChart",
+      [
+        ["Task", "Hours per Day"],
+        ["Work", 8],
+        ["Sleep", 8],
+        ["Eat", 2],
+        ["Study", 4],
+        ["Exercise", 2]
+      ],
+      {
+        title: "My Daily Activities"
+      }
+    );
+
+    // 2. SCATTER CHART
+    drawChart(
+      "ScatterChart",
+      "ageSalaryChart",
+      [
+        ["Age", "Salary"],
+        [25, 40000],
+        [30, 50000],
+        [35, 60000],
+        [40, 75000],
+        [45, 80000],
+        [50, 90000]
+      ],
+      {
+        title: "Age vs. Salary",
+        hAxis: { title: "Age" },
+        vAxis: { title: "Salary" },
+        legend: "none",
+        colors: ["#2563eb"]
+      }
+    );
+
+    // 3. BAR CHART
+    drawChart(
+      "BarChart",
+      "populationBarChart",
+      [
+        ["City", "Population"],
+        ["London", 9648000],
+        ["Birmingham", 1153900],
+        ["Edinburgh", 554000]
+      ],
+      {
+        title: "City Populations in 2023",
+        hAxis: {
+          title: "Population",
+          minValue: 0,
+          format: "#,###"
+        },
+        vAxis: { title: "City" },
+        colors: ["#2563eb"],
+        legend: "none",
+        chartArea: {
+          left: 120,
+          top: 50,
+          width: "65%",
+          height: "65%"
+        }
+      }
+    );
+
+    // 4. LINE CHART
+    drawChart(
+      "LineChart",
+      "populationLineChart",
+      [
+        ["Year", "London", "Birmingham", "Edinburgh"],
+        ["2013", 8414000, 1092200, 495000],
+        ["2015", 8661000, 1113000, 507000],
+        ["2017", 8916000, 1137100, 519000],
+        ["2019", 9177000, 1141800, 531000],
+        ["2021", 9426000, 1142500, 543000],
+        ["2023", 9648000, 1153900, 554000]
+      ],
+      {
+        title: "City Population Trends, 2013–2023",
+        hAxis: { title: "Year" },
+        vAxis: {
+          title: "Population",
+          minValue: 0,
+          format: "#,###"
+        },
+        colors: ["#2563eb", "#dc2626", "#15803d"],
+        legend: { position: "bottom" },
+        pointSize: 5
+      }
+    );
+
+    // 5. COLUMN CHART
+    drawChart(
+      "ColumnChart",
+      "monthlySalesChart",
+      [
+        ["Month", "Sales (in GBP)", { role: "style" }],
+        ["January", 25000, "#2563eb"],
+        ["February", 28000, "#dc2626"],
+        ["March", 32000, "#15803d"],
+        ["April", 27000, "#d97706"],
+        ["May", 31000, "#7c3aed"],
+        ["June", 34000, "#0891b2"],
+        ["July", 38000, "#db2777"],
+        ["August", 36000, "#4f46e5"],
+        ["September", 31000, "#65a30d"],
+        ["October", 29000, "#ea580c"],
+        ["November", 27000, "#475569"],
+        ["December", 32000, "#0d9488"]
+      ],
+      {
+        title: "Monthly Sales in 2023",
+        hAxis: {
+          title: "Month",
+          slantedText: true,
+          slantedTextAngle: 60,
+          showTextEvery: 1
+        },
+        vAxis: {
+          title: "Sales (in GBP)",
+          minValue: 0
+        },
+        legend: "none",
+        chartArea: {
+          left: 90,
+          top: 50,
+          width: "75%",
+          height: "55%"
+        }
+      }
+    );
+  }
+
+  // Load the chart package and draw when ready.
+  if (window.google && window.google.charts) {
+    google.charts.load("current", {
+      packages: ["corechart"]
+    });
+
+    google.charts.setOnLoadCallback(function () {
+      drawAllCharts();
+
+      // Resize charts when the browser window changes.
+      let resizeTimer;
+
+      window.addEventListener("resize", function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(drawAllCharts, 200);
+      });
+    });
+  } else {
+    document.getElementById("dailyActivitiesChart").textContent =
+      "Google Charts could not load. Check your connection " +
+      "and the loader script near the top of your HTML.";
+  }
+})();
+</script>
 </body>
 </html>
