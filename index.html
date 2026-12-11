@@ -4,15 +4,368 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ENG0018 Conference Paper</title>
+
+  <link
+    rel="stylesheet"
+    href="https://www.w3schools.com/w3css/4/w3.css"
+  >
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+      background-color: white;
+      color: #223747;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    h1, h2, h3 {
+      font-family: Calibri, Arial, sans-serif;
+      line-height: 1.3;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    h2 {
+      font-size: 25px;
+    }
+
+    h3 {
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    .banner {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 24px 0;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid #cccccc;
+      margin: 28px 0;
+    }
+
+    section {
+      margin-top: 32px;
+      scroll-margin-top: 20px;
+    }
+
+    p.ex1 {
+      margin-left: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+
+    caption {
+      margin-bottom: 10px;
+      text-align: left;
+      font-weight: bold;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #cccccc;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #e8eef3;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f5f5f5;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    a {
+      color: #005a9c;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      text-decoration: none;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: inherit;
+    }
+
+    .source-note {
+      font-size: 14px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid #cccccc;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 16px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      p.ex1 {
+        margin-left: 0;
+      }
+
+      th, td {
+        padding: 8px;
+      }
+    }
+  </style>
 </head>
 
 <body>
-  <h1>ENG0018 Computer Laboratory 2026/27</h1>
 
-  <img
-  src="WebBanner2026.png"
-  alt="University of Surrey"
-  style="display: block; width: 100%; max-width: 1100px; height: auto;"
->
+  <!-- H1: Upload WebBanner2026.png beside index.html. -->
+
+  <header id="top">
+    <h1>ENG0018 Computer Laboratory 2026/27</h1>
+
+    <img
+      class="banner"
+      src="WebBanner2026.png"
+      alt="University of Surrey"
+    >
+
+    <!-- Replace YOUR_URN with your seven-digit student URN. -->
+    <h2>Student URN: <span id="student-urn">6937644</span></h2>
+  </header>
+
+  <!-- H2: Paper title and table of contents -->
+
+  <main>
+    <hr>
+
+    <h2>Conference paper: The Future Of Prosthetics: How Biomedical Engineering Is Restoring Movement & Independence</h2>
+
+    <hr>
+
+    <nav aria-label="Table of contents">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Table of contents</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td><a href="#abstract">Abstract</a></td>
+          </tr>
+          <tr>
+            <td><a href="#introduction">Introduction</a></td>
+          </tr>
+          <tr>
+            <td><a href="#analysis">Analysis and discussion</a></td>
+          </tr>
+          <tr>
+            <td><a href="#references">References</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </nav>
+
+    <hr>
+
+    <!-- Abstract -->
+
+    <section id="abstract">
+      <h3>Abstract</h3>
+
+      <p class="ex1">
+        Losing a limb can have a big impact on someone's life, especially when it comes to everyday tasks and being independent. However, developments in biomedical engineering are helping people regain some of the movement they have lost. Robotic prosthetics use technology such as muscle sensors, artificial intelligence and sensory feedback to make artificial limbs easier to control. This article looks at how robotic prosthetics work, how they can help people become more independent and some of the latest developments in this area. It also discusses the main challenges, including cost, comfort and reliability. Research suggests that as this technology continues to improve, robotic prosthetics could become more practical for everyday use and help improve the quality of life of people who have lost a limb..
+      </p>
+    </section>
+
+    <hr>
+
+    <!-- Introduction -->
+
+    <section id="introduction">
+      <h3>Introduction</h3>
+
+      <div id="Introduction_InText" class="counted-text">
+        <p class="ex1">
+          Imagine losing your hand and then being able to control an artificial one using the muscles in your arm. This is something that biomedical engineers have been working towards for years, and recent developments are making it more possible. For someone who has lost a limb, simple things like getting dressed, cooking or picking up objects can become much harder. Traditional prosthetics can help with some of these tasks, but they can have limited movement and control. Robotic prosthetics are helping to improve this by using technology that responds to signals from the body. Chen et al. (2023) explain how improvements in muscle-controlled systems are allowing prosthetic hands to recognise different movements more accurately..
+        </p>
+
+        <p class="ex1">
+          This article looks at how robotic prosthetics work, how they help people in everyday life and what developments could improve them in the future..
+        </p>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- Analysis and discussion -->
+
+    <section id="analysis">
+      <h3>Analysis and discussion</h3>
+
+      <div id="Analysis_InText" class="counted-text">
+        <p class="ex1">
+          How Do Robotic Prosthetics Work?
+Robotic prosthetics are artificial limbs that use sensors, motors and computer systems to create movement. Unlike basic mechanical prosthetics, they can use electrical signals from a person's muscles to control certain actions. One of the main technologies used is electromyography (EMG). This works by detecting the electrical signals produced when muscles contract. For example, if someone wants to close their artificial hand, the muscles in their remaining arm produce signals that sensors can pick up. These signals are sent to a processor, which works out what movement the person is trying to make. It then activates motors in the prosthetic hand, allowing it to open, close or grip an object. Research by Chen et al. (2023) shows how improvements in recognising these muscle signals can help prosthetics perform more complicated movements. Biomedical engineers use their knowledge of anatomy, electronics and mechanics to develop these systems and make them more comfortable and easier to use.
+Restoring Movement and Independence
+One of the main reasons robotic prosthetics are being developed is to help people become more independent. For someone who has lost a hand, being able to hold a drink, use cutlery or carry shopping without needing help can make a big difference. Although these may seem like simple tasks, they can be important for someone's confidence and everyday life. A study by Ortiz-Catalan et al. (2023) looked at a bionic hand that was connected directly to a person's nervous system and skeleton. The research showed that the person was able to use the prosthetic in everyday life, with improvements in how well it worked. However, having an advanced prosthetic does not mean someone will automatically know how to use it. Rehabilitation and practice are still needed to help people learn how to control the limb. This shows that robotic prosthetics are not just about replacing a missing limb. They are also about helping people get back to doing everyday activities.
+Recent Advances in Robotic Prosthetics
+Robotic prosthetics have improved a lot in recent years, particularly through artificial intelligence, sensory feedback and new materials. Artificial intelligence can help prosthetics recognise patterns in muscle signals, allowing the system to work out what movement the user wants to make. This could make controlling artificial limbs easier and more accurate. Another important development is sensory feedback. With a natural hand, people can feel how tightly they are holding something. Many prosthetic hands cannot do this, which makes gripping delicate objects more difficult. Bensmaia, Tyler and Micera (2023) explain how giving users sensory information could help prosthetic hands work more naturally. Researchers are also developing prosthetics using lighter and more flexible materials. For example, Gu et al. (2023) developed a soft robotic hand weighing 292 grams that combined muscle control with touch feedback. These developments could make prosthetic limbs more comfortable and useful in everyday situations.
+Challenges and Limitations
+Although robotic prosthetics are improving, there are still problems that need to be solved. One of the biggest issues is cost. Advanced prosthetics contain expensive sensors, motors and other electronic components, meaning they are not affordable for everyone. Comfort is also important. If a prosthetic does not fit properly, it can become uncomfortable, especially when worn throughout the day. Another problem is that muscle signals are not always consistent. They can change when someone moves or becomes tired, which can affect how accurately the prosthetic responds.  Chen et al. (2023) also explain that controlling more complicated hand movements is still difficult for many prosthetic systems. Other factors, such as battery life, weight and maintenance, can make these devices less practical.
+The Future of Robotic Prosthetics
+In the future, robotic prosthetics could become more advanced as engineers develop better artificial intelligence, lighter materials and ways of connecting prosthetics to the nervous system. This could allow people to control artificial limbs more naturally and potentially feel sensations through them. Research by Ortiz-Catalan et al. (2023) shows that some of these technologies are already being used in real-life situations. However, it is also important that future prosthetics become more affordable and reliable, rather than just more technologically advanced. 
+
+        </p>
+
+        <p class="ex1">
+          Conclusion
+Robotic prosthetics show how biomedical engineering can use science and technology to help improve people's lives. Developments in muscle-controlled movement, artificial intelligence and sensory feedback are helping make prosthetic limbs more useful and easier to control. There are still challenges involving cost, comfort and reliability, but further research could help improve these areas. Overall, robotic prosthetics are about more than just replacing a missing limb. They are about giving people more independence and helping them return to everyday activities.
+        </p>
+      </div>
+
+      <!-- Replace the practice table with relevant, sourced data. -->
+
+      
+<div class="table-wrapper">
+  <table>
+    <caption>
+      Table 1. Comparison of prosthetic limb technologies
+    </caption>
+
+    <thead>
+      <tr>
+        <th scope="col">Prosthetic type</th>
+        <th scope="col">Main advantage</th>
+        <th scope="col">Main limitation</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>Mechanical</td>
+        <td>Simple and relatively affordable</td>
+        <td>Limited movement</td>
+      </tr>
+
+      <tr>
+        <td>Myoelectric</td>
+        <td>Controlled using muscle signals</td>
+        <td>Signals can be unreliable</td>
+      </tr>
+
+      <tr>
+        <td>Advanced robotic</td>
+        <td>More movement and possible touch feedback</td>
+        <td>Expensive and complex</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>
+  <em>
+    Table 1. Based on Chen et al. (2023),
+    Bensmaia et al. (2023) and Gu et al. (2023).
+  </em>
+</p>
+      
+      <p class="source-note">
+        Source: H2 worksheet practice example.
+        Replace with the source of your own data.
+      </p>
+
+      <!-- MathML practice example: replace or remove if irrelevant. -->
+
+      <h4>Example mathematical equation</h4>
+
+      <p>The following is an example quadratic equation:</p>
+
+      <math
+        xmlns="http://www.w3.org/1998/Math/MathML"
+        display="block"
+      >
+        <mrow>
+          <msup>
+            <mi>x</mi>
+            <mn>2</mn>
+          </msup>
+
+          <mo>+</mo>
+
+          <mn>4</mn>
+          <mo>&InvisibleTimes;</mo>
+          <mi>x</mi>
+
+          <mo>+</mo>
+
+          <mn>4</mn>
+
+          <mo>=</mo>
+
+          <mn>0</mn>
+        </mrow>
+      </math>
+    </section>
+
+    <hr>
+
+    <!-- References -->
+
+    <section id="references">
+      <h3>References</h3>
+
+      <!-- Replace example.com with each source's actual URL. -->
+
+      <p>
+        AUTHOR SURNAME, INITIALS. (YEAR).
+        <a href="https://example.com">
+          TITLE OF YOUR FIRST SOURCE
+        </a>.
+        REMAINING PUBLICATION DETAILS.
+      </p>
+
+      <p>
+        AUTHOR SURNAME, INITIALS. (YEAR).
+        <a href="https://example.com">
+          TITLE OF YOUR SECOND SOURCE
+        </a>.
+        REMAINING PUBLICATION DETAILS.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="#top">Back to top</a></p>
+  </footer>
+
 </body>
 </html>
